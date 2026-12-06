@@ -23,14 +23,19 @@ NSString* kFortuneFontSize     = @"FontSize";
    defaults = [NSUserDefaults standardUserDefaults];
    standardDefs = [NSMutableDictionary dictionary];
 
-   [standardDefs setObject: @"YES" forKey: kUseBundledDatfiles];
-   [standardDefs setObject: @"/usr/games/fortune" forKey: kFortuneLocation];
+   /* NextBSD: fortune is /usr/bin/fortune, and its fortune files are in
+      /usr/share/games/fortune (FreeBSD's layout). No datfiles are bundled
+      with the app, so the system's are the default. */
+   [standardDefs setObject: @"NO" forKey: kUseBundledDatfiles];
+   [standardDefs setObject: @"/usr/share/games/fortune" forKey: kDatfilesLocation];
+   [standardDefs setObject: @"/usr/bin/fortune" forKey: kFortuneLocation];
 #ifdef WITH_FORTUNE_PROGRAM
    [standardDefs setObject: @"YES" forKey: kUseBundledFortune];
 #else
    [standardDefs setObject: @"NO" forKey: kUseBundledFortune];
 #endif
-   [standardDefs setObject: @"YES" forKey: kShowOffensive];
+   /* NextBSD ships no offensive fortune files. */
+   [standardDefs setObject: @"NO" forKey: kShowOffensive];
 
    [defaults registerDefaults: standardDefs];
 }
